@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>The Wedding of Alya &amp; Raka</title>
+
+    <meta name="description" content="Undangan pernikahan 2D bernuansa taman romantis ala lukisan Ghibli/watercolor yang hidup & interaktif dengan hujan bunga dan love saat diklik.">
+    <meta property="og:title" content="The Wedding of Alya & Raka">
+    <meta property="og:description" content="Dengan memohon rahmat dan ridho Allah SWT, kami mengundang Anda pada hari bahagia kami di taman bunga.">
+    <meta property="og:type" content="website">
+    <meta name="theme-color" content="#F4EFE3">
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="is-locked">
+
+    <!-- ========================================================
+         1. LIVING 2D GARDEN ILLUSTRATION WITH PARALLAX & LANTERNS
+         ======================================================== -->
+    <div class="garden-viewport-bg" aria-hidden="true">
+        <div id="garden-parallax-stage" class="garden-parallax-stage">
+            <img src="assets/garden-wedding.jpg" alt="Ilustrasi Mempelai di Taman Bunga Romantis" class="garden-illustration-img">
+            <!-- Animated warm glow halos synced over the two painted brass lanterns -->
+            <div class="lantern-glow lantern-glow-back"></div>
+            <div class="lantern-glow lantern-glow-front"></div>
+        </div>
+    </div>
+
+    <div class="sunbeams-layer" aria-hidden="true"></div>
+    <div class="garden-soft-vignette" aria-hidden="true"></div>
+
+    <!-- ========================================================
+         2. AMBIENT PETALS, FIREFLIES & CLICK FLOWERS + LOVE CANVAS
+         ======================================================== -->
+    <canvas id="garden-fx-canvas"></canvas>
+
+    <!-- ========================================================
+         3. OPENING COVER SCREEN
+         ======================================================== -->
+    <section id="cover-overlay" class="cover-overlay" aria-label="Sampul Undangan">
+        <div class="cover-top">
+            <div class="arabic-text" style="font-size: clamp(1.35rem, 3vw, 1.9rem);">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</div>
+            <span class="eyebrow-label">The Wedding Invitation</span>
+            <h1 class="cover-title js-couple-title">Alya &amp; Raka</h1>
+            <p class="cover-date js-date">Minggu, 7 Maret 2027</p>
+        </div>
+
+        <div class="cover-guest-box">
+            <div class="cover-guest-label">Kepada Yth.</div>
+            <div id="guest-name-display" class="cover-guest-name">Bapak / Ibu / Saudara/i</div>
+            <p class="cover-guest-note">Mohon maaf apabila terdapat kekeliruan dalam penulisan nama atau gelar.</p>
+            <button id="btn-open-invitation" class="btn-sage" type="button">
+                <span>Buka Undangan</span>
+            </button>
+        </div>
+
+        <div class="cover-hint">
+            Klik layar di mana saja untuk hujan bunga &amp; love · Gerakkan kursor untuk efek parallax
+        </div>
+    </section>
+
+    <!-- ========================================================
+         4. FLOATING AUDIO & BOTTOM DOCK
+         ======================================================== -->
+    <button id="audio-toggle-btn" class="audio-toggle-btn" type="button" aria-label="Putar/matikan musik latar">
+        <span class="audio-bars"><span></span><span></span><span></span></span>
+        <span class="audio-label">Sound Off</span>
+    </button>
+
+    <nav id="floating-dock" class="floating-dock" aria-label="Navigasi Undangan">
+        <a href="#mempelai">Mempelai</a>
+        <a href="#acara">Acara</a>
+        <a href="#kisah">Kisah</a>
+        <a href="#rsvp">RSVP</a>
+        <a href="#hadiah">Hadiah</a>
+    </nav>
+
+    <!-- ========================================================
+         5. MAIN SCROLLING CONTENT
+         ======================================================== -->
+    <main class="main-content">
+
+        <!-- HERO -->
+        <header id="hero" class="hero-section">
+            <div class="hero-card reveal is-inview">
+                <span class="eyebrow-label">Walimatul 'Urs</span>
+                <h2 class="hero-names">
+                    <span class="js-bride-nick">Alya</span>
+                    <span class="hero-amp">&amp;</span>
+                    <span class="js-groom-nick">Raka</span>
+                </h2>
+                <p class="hero-meta">
+                    <span class="js-date">Minggu, 7 Maret 2027</span> · <span class="js-city">Bandung</span>
+                </p>
+                <a id="btn-save-calendar" class="btn-outline-gold" href="#" target="_blank" rel="noopener">
+                    Simpan ke Kalender
+                </a>
+                <div class="hero-tip">
+                    🌸 Klik di mana saja untuk taburan bunga &amp; love 💕
+                </div>
+            </div>
+        </header>
+
+        <!-- QUOTE -->
+        <section id="ayat" class="section-block">
+            <div class="container">
+                <div class="glass-card quote-card reveal">
+                    <span class="eyebrow-label">Assalamu'alaikum Warahmatullahi Wabarakatuh</span>
+                    <div id="quote-arabic" class="arabic-text arabic-verse"></div>
+                    <p id="quote-text" class="quote-text"></p>
+                    <div id="quote-source" class="quote-source"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- MEMPELAI -->
+        <section id="mempelai" class="section-block">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="eyebrow-label">Al-'Aris &amp; Al-'Arus</span>
+                    <h2 class="section-heading">Pasangan Mempelai</h2>
+                    <p class="section-subtitle">
+                        Dengan memohon rahmat dan ridho Allah SWT, kami mengundang Bapak/Ibu/Saudara/i untuk hadir dalam acara pernikahan putra-putri kami.
+                    </p>
+                    <div class="floral-divider">✿</div>
+                </div>
+
+                <div class="couple-grid">
+                    <article id="bride-card" class="glass-card person-card reveal"></article>
+                    <div class="couple-divider-amp reveal">&amp;</div>
+                    <article id="groom-card" class="glass-card person-card reveal"></article>
+                </div>
+            </div>
+        </section>
+
+        <!-- COUNTDOWN & ACARA -->
+        <section id="acara" class="section-block">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="eyebrow-label">Save The Date</span>
+                    <h2 class="section-heading">Rangkaian Acara</h2>
+                    <p class="section-subtitle">
+                        Kehadiran dan doa restu Anda merupakan kebahagiaan terindah bagi kami berdua.
+                    </p>
+                    <div class="floral-divider">✿</div>
+                </div>
+
+                <div class="countdown-strip reveal" aria-label="Hitung mundur">
+                    <div class="countdown-box">
+                        <div id="cd-days" class="countdown-num">00</div>
+                        <div class="countdown-label">Hari</div>
+                    </div>
+                    <div class="countdown-box">
+                        <div id="cd-hours" class="countdown-num">00</div>
+                        <div class="countdown-label">Jam</div>
+                    </div>
+                    <div class="countdown-box">
+                        <div id="cd-minutes" class="countdown-num">00</div>
+                        <div class="countdown-label">Menit</div>
+                    </div>
+                    <div class="countdown-box">
+                        <div id="cd-seconds" class="countdown-num">00</div>
+                        <div class="countdown-label">Detik</div>
+                    </div>
+                </div>
+
+                <div id="events-grid" class="events-grid"></div>
+
+                <div class="glass-card dresscode-card reveal">
+                    <span class="eyebrow-label">Dress Code</span>
+                    <h3 id="dresscode-title" class="event-title" style="font-size: 1.65rem; margin: 8px 0;">Soft Garden Pastel</h3>
+                    <p id="dresscode-subtitle" class="section-subtitle"></p>
+                    <div id="dresscode-swatches" class="swatch-row"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- KISAH -->
+        <section id="kisah" class="section-block">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="eyebrow-label">Our Story</span>
+                    <h2 class="section-heading">Kisah Singkat Kami</h2>
+                    <p class="section-subtitle">
+                        Jejak langkah kecil yang mempertemukan dua cerita di taman yang sama.
+                    </p>
+                    <div class="floral-divider">✿</div>
+                </div>
+
+                <div id="story-timeline" class="story-timeline"></div>
+            </div>
+        </section>
+
+        <!-- RSVP & WISHES -->
+        <section id="rsvp" class="section-block">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="eyebrow-label">RSVP &amp; Wishes</span>
+                    <h2 class="section-heading">Konfirmasi &amp; Doa Restu</h2>
+                    <p class="section-subtitle">
+                        Mohon konfirmasi kehadiran Anda serta titipkan doa terbaik bagi kedua mempelai.
+                    </p>
+                    <div class="floral-divider">✿</div>
+                </div>
+
+                <div class="rsvp-layout">
+                    <form id="rsvp-form" class="glass-card reveal">
+                        <div class="form-field">
+                            <label class="form-label" for="rsvp-name">Nama Lengkap</label>
+                            <input id="rsvp-name" class="form-input" type="text" placeholder="Tuliskan nama Anda" required>
+                        </div>
+
+                        <div class="form-field">
+                            <label class="form-label" for="rsvp-attendance">Konfirmasi Kehadiran</label>
+                            <select id="rsvp-attendance" class="form-select">
+                                <option value="Hadir">InsyaAllah Hadir</option>
+                                <option value="Masih Ragu">Masih Menyesuaikan</option>
+                                <option value="Belum Dapat Hadir">Belum Dapat Hadir</option>
+                            </select>
+                        </div>
+
+                        <div class="form-field">
+                            <label class="form-label" for="rsvp-message">Ucapan &amp; Doa</label>
+                            <textarea id="rsvp-message" class="form-textarea" placeholder="Tuliskan doa terbaik Anda..." required></textarea>
+                        </div>
+
+                        <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+                            <button class="btn-sage" type="submit" style="flex: 1;">Kirim Doa</button>
+                            <button id="btn-rsvp-wa" class="btn-outline-gold" type="button">Via WhatsApp</button>
+                        </div>
+                    </form>
+
+                    <div id="wishes-wall" class="wishes-wall reveal" aria-live="polite"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- HADIAH -->
+        <section id="hadiah" class="section-block">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="eyebrow-label">Wedding Gift</span>
+                    <h2 class="section-heading">Tanda Kasih</h2>
+                    <p class="section-subtitle">
+                        Doa restu Anda merupakan karunia terindah bagi kami. Namun jika berkehendak menyampaikan tanda kasih, dapat melalui rekening berikut.
+                    </p>
+                    <div class="floral-divider">✿</div>
+                </div>
+
+                <div id="gift-accounts-grid" class="gift-grid"></div>
+                <div id="gift-shipping-card" class="glass-card gift-shipping reveal"></div>
+            </div>
+        </section>
+
+        <!-- CLOSING -->
+        <section class="section-block" style="padding-bottom: 40px;">
+            <div class="container">
+                <div class="closing-section reveal">
+                    <div class="arabic-text" style="font-size: 1.5rem; margin-bottom: 10px;">جَزَاكُمُ اللّٰهُ خَيْرًا كَثِيْرًا</div>
+                    <p class="section-subtitle">
+                        Atas kehadiran dan doa restu Bapak/Ibu/Saudara/i, kami ucapkan terima kasih. Wassalamu'alaikum Warahmatullahi Wabarakatuh.
+                    </p>
+                    <div class="closing-monogram js-monogram">A &amp; R</div>
+                    <h2 class="section-heading js-couple-title" style="margin-top: 2px;">Alya &amp; Raka</h2>
+                    <div class="eyebrow-label js-hashtag" style="margin-top: 6px;">#AlyaRakaSelamanya</div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+        Romantic Garden 2D Wedding · <span class="js-couple-title">Alya &amp; Raka</span>
+    </footer>
+
+    <div id="toast-msg" class="toast-msg" role="status"></div>
+
+    <!-- SCRIPTS -->
+    <script src="js/config.js"></script>
+    <script src="js/garden-motion.js"></script>
+    <script src="js/sound.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
